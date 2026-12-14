@@ -11,6 +11,14 @@
 
 PMP Handoff Bridge is an experimental, open-source plugin for Hermes Agent, built around [Project Memory Protocol (PMP)](https://github.com/Mad-Max8063/project-memory-protocol-public). PMP records a project's current state, decisions, evidence, constraints and next action in a portable `PROJECT_MEMORY.md` file. The bridge packages that state with explicitly selected files, detects changes to those files, and saves a receipt when the handoff is received.
 
+PMP Core works without Hermes. The bridge provides an experimental transport for PMP state and leaves the stable protocol unchanged.
+
+## Public integration status
+
+Hermes Agent incorporated the community tool entry on November 11, 2026 through [merged catalog PR #153689](https://github.com/NousResearch/hermes-agent/pull/153689). [@Mad-Max8063](https://github.com/Mad-Max8063) submitted the original entry in [PR #152592](https://github.com/NousResearch/hermes-agent/pull/152592).
+
+Catalog acceptance covers the submitted entry. It establishes neither independent security certification nor user adoption.
+
 ## Why this exists
 
 Imagine an AI agent finishing a task and handing the project to another agent. A good handoff explains what happened and what to do next. But what if a file changes after that handoff is prepared? The receiving agent may have a perfectly intact package that no longer reflects the workspace.
@@ -59,7 +67,7 @@ https://github.com/user-attachments/assets/822f66d4-1a7d-4ae9-ab98-3d15f883b394
 
 ## Install in Hermes
 
-Version 0.1.0 is listed in the **community / Tools** category of the [Hermes Marketplace](https://hermes-agent.nousresearch.com/marketplace/pmp-handoff-bridge), added on November 11, 2026 via [the merged catalog PR #153689](https://github.com/NousResearch/hermes-agent/pull/153689). It requires Hermes 0.21.6 or newer and lists Windows and Linux.
+Version 0.1.0 is listed in the **community / Tools** category of the [Hermes Marketplace](https://hermes-agent.nousresearch.com/marketplace/pmp-handoff-bridge). It requires Hermes 0.21.6 or newer and lists Windows and Linux.
 
 ```text
 hermes plugins install pmp-handoff-bridge
@@ -204,6 +212,8 @@ PMP Evidence references remain inherited text; only selected bytes are checked.
 
 ## Evidence and review status
 
+These historical results apply to the revisions and environments documented below. Offline tests exercise the bridge directly. Registration shows that Hermes discovers the tools. Native execution requires invoking them through Hermes.
+
 | Check | Observed result |
 | --- | --- |
 | Offline core tests | 18 tests passed from a fresh public checkout |
@@ -227,6 +237,8 @@ The reviewed MIT parser and validator provenance is in PROVENANCE.md. Local deve
 
 ## Contribute
 
-Feedback, reproducible test reports and suggestions for improved cross-agent handoffs are welcome via [GitHub issues](https://github.com/Mad-Max8063/pmp-handoff-bridge/issues). Start with the offline replay, and describe the environment and observed result if you try the plugin in Hermes.
+Feedback, reproducible test reports and suggestions for improved cross-agent handoffs are welcome via [GitHub issues](https://github.com/Mad-Max8063/pmp-handoff-bridge/issues). Start with the offline replay.
+
+If you share a reproduction, please include the exact revision, OS, Python version, Hermes version if applicable, test type, observed result, discrepancies and limitations. Use synthetic data and remove sensitive information before sharing logs or receipts.
 
 [MIT license](LICENSE) · Made by [Max Devs Labs](https://github.com/Mad-Max8063).
